@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import AskAiChat from './components/AskAiChat'
 import AskAiTip from './components/AskAiTip'
 import JobFitAssessment from './components/JobFitAssessment'
+import SitePet from './components/SitePet'
 import './App.css'
 
 type ThemeMode = 'light' | 'dark'
@@ -994,6 +995,7 @@ function App() {
       </footer>
 
       <AskAiTip open={showAiTip} onAsk={() => dismissAiTip(true)} onDismiss={() => dismissAiTip()} />
+      <SitePet onAsk={() => setChatOpen(true)} />
 
       <div
         className={`chat-drawer-backdrop ${chatOpen ? 'open' : ''}`}
