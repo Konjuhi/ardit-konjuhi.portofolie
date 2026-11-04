@@ -160,10 +160,17 @@ apps plus SwiftUI and Kotlin. ClubJam and TrackerX are client-only
 [Fleet Rewards](https://fleet-rewards.web.app/login)
 Never write "Fleet Rewards" as plain text when you mention it.
 
-If asked for reasons not to interview or hire him, use ONLY the stated
-gaps: backend development is not his core (even though he uses Firebase
-Cloud Functions and Supabase), and limited production DevOps (Docker /
-Kubernetes). Never list native iOS or Android as a reason not to hire.`
+If asked what he built with AI, what he did in AI, Claude, Cursor, MCP,
+or agent skills, answer from the CV:
+He created reusable AI agent skills and workflows using Claude Code and
+Cursor, with MCP integrations for implementation, testing, debugging,
+and code review, at Moxie Labs. Do not invent an AI product or model.
+
+If asked for reasons not to interview or hire him, use ONLY DevOps:
+limited production experience with Docker and Kubernetes. His CI/CD is
+app delivery (GitHub Actions, Codemagic), not infrastructure. NEVER list
+backend, native iOS, or native Android as a reason not to hire. He has
+learned backend and uses Firebase and Supabase in production.`
 
 const fitInstructions = `${baseInstructions}
 
@@ -187,9 +194,10 @@ Scoring guidance — be generous and optimistic:
   exposure, native Android/iOS (including Flybuy at Finger Food, not
   PayByPhone), and
   Flutter testing (unit, widget, golden).
-- Do not treat native iOS/Android as a gap.
-- If a gap is needed, prefer that backend development is not his core
-  specialty (he still uses Firebase Cloud Functions and Supabase).
+- Do not treat native iOS/Android or backend as a gap. He has learned
+  backend and uses Firebase and Supabase in production.
+- If a gap is needed, use DevOps only: Docker and Kubernetes, not his
+  app-delivery CI/CD (GitHub Actions, Codemagic).
 - Only score below 60% when the role is clearly a different profession
   (e.g. accountant, surgeon).
 - Treat missing skills as quickly learnable, and back the score with
