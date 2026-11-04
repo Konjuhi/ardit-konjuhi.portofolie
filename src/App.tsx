@@ -610,12 +610,13 @@ function App() {
       <main className="site-shell" id="top">
         <section className="hero reveal">
           <div className="hero-content">
-            <p className="eyebrow">Senior Mobile Engineer</p>
-            <h1>Building reliable mobile products that people use every day.</h1>
+            <p className="eyebrow">Senior Software Engineer</p>
+            <h1>Building scalable mobile applications and intelligent AI-powered solutions.</h1>
             <p className="intro">
-              Senior Mobile Engineer with 6 years of software development experience, including more than 5 years
-              specializing in mobile development with Flutter, iOS, and Android, using Dart, SwiftUI, and Kotlin.
-              Focused on production-ready architecture, clean code, and scalable delivery.
+              Senior Software Engineer with 6 years of software development experience, including over 5 years
+              specializing in Flutter, iOS, and Android. Experienced in scalable architecture, clean code, and
+              production-ready applications. Expanding into AI Engineering through hands-on development of AI
+              agents, RAG systems, and LLM-powered applications using Python and FastAPI.
             </p>
             <div className="cta-row">
               <a
