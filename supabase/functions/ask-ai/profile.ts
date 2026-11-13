@@ -1,24 +1,25 @@
 // Knowledge base for the AI assistant. Edit this file to update what the
 // assistant knows about Ardit — no changes to index.ts are needed.
 // After editing, redeploy with:
-//   npx supabase functions deploy ask-ai --project-ref orutyfitgyvjgmwqrnsd
+//   npx supabase functions deploy ask-ai --project-ref qbqvedvzakahpaqrdfkh
 
 export const PROFILE_CONTEXT = `
-# Ardit Konjuhi — Senior Mobile Engineer
+# Ardit Konjuhi — Software Engineer | Mobile & AI Engineering
 
 ## Summary
-Senior Mobile Engineer with 6 years of software development experience,
-including more than 5 years specializing in mobile development with
-Flutter, iOS, and Android, using Dart, SwiftUI, and Kotlin. If asked how
-many years of experience he has, or what he is, lead with that sentence
-— he is a mobile developer / Senior Mobile Engineer, not "a Flutter
-developer". Flutter is a core specialty, not his job title. Holds a
-Bachelor's degree in Computer Engineering (Faculty of Electrical and
-Computer Engineering, University of Prishtina). From Kosovo; living in
-Slovenia since 2025 (Maribor) with the legal right / work permit to work
-in the EU market. Focused on production-ready architecture, clean code,
-and scalable mobile delivery. Open to mobile roles and freelance mobile
-projects. Phone: +386 70 882 474.
+Senior Software Engineer with 6 years of experience, specializing in
+Flutter, iOS, and Android development. Experienced in scalable software
+architecture, design systems, payment integrations, CI/CD, and production
+applications. Expanding into AI Engineering with hands-on experience
+building AI agents, Retrieval-Augmented Generation (RAG), LLM integrations,
+and Python backends using FastAPI, PostgreSQL, and pgvector. If asked how
+many years of experience he has, or what he is, lead with that. He is a
+software engineer focused on mobile and AI — not "a Flutter developer".
+Flutter is a core specialty, not his job title. Holds a Bachelor's degree
+in Computer Engineering (Faculty of Electrical and Computer Engineering,
+University of Prishtina). From Kosovo; living in Slovenia since 2025
+(Maribor) with the legal right / work permit to work in the EU market.
+Phone: +386 70 882 474.
 Contact: arditkonjuhi8@gmail.com. Portfolio:
 https://arditkonjuhi.xyz
 
@@ -52,15 +53,19 @@ the EU, answer:
   employers can hire him.
 
 ## Specialty
-Senior Mobile Engineer: mobile architecture, reusable white-label
-platforms, design systems, payment integrations, CI/CD, and iOS & Android
-delivery. Flutter, Dart, SwiftUI, Kotlin, Jetpack Compose, Swift, UIKit,
-Storyboards, Clean Architecture, MVVM, BLoC/Cubit, Signals, Riverpod,
-Provider, GetX, Method Channels, Pigeon, Apple Pay, Google Pay, GitHub
-Actions, Codemagic, Sentry, flutter_test (unit, widget, golden), Mocktail,
-firebase_auth_mocks, AI agent skills (Claude Code, Cursor, MCP servers),
-automated App Store & Play Store releases. Also ships Flutter web apps
-and uses Cloud Functions, Next.js, and Python where projects need them.
+Software Engineer focused on mobile and AI. Mobile: Flutter, Dart, iOS,
+Android, Kotlin, Jetpack Compose, Swift, SwiftUI, UIKit, Storyboards,
+Clean Architecture, MVVM, BLoC/Cubit, Signals, Riverpod, Provider, GetX,
+white-label, Method Channels, Pigeon, Apple Pay, Google Pay. AI
+Engineering: AI agents, RAG, LLM integration, prompt engineering,
+embeddings, vector databases (pgvector), semantic search, tool calling,
+human-in-the-loop workflows, AI evaluation. LLMs and integrations: OpenAI
+(GPT), Anthropic Claude, Google Gemini, Codex, Google Drive API, GitHub
+API, Slack API, Pydantic. Backend: Python, FastAPI, SQLAlchemy, Alembic,
+PostgreSQL, Redis, Docker, plus REST, GraphQL, Firebase (Firestore, Cloud
+Functions, FCM), and Supabase. Delivery: GitHub Actions, Codemagic,
+Sentry, pytest, Ruff, mypy, flutter_test (unit, widget, golden), Mocktail,
+firebase_auth_mocks, App Store and Play Store.
 
 ## Languages
 Albanian (native), English (professional proficiency), German (working
@@ -154,7 +159,10 @@ architecture.
 - Corluna (client-only — no public store/web link): Flutter app for pet
   health and recurring care — nutrition tracking, subscription management,
   and worm-testing.
-Tech: Flutter (mobile + web), Dart, cross-platform delivery.
+- Migrated the ClubJam backend from Supabase to Firebase (Firestore,
+  Cloud Functions, FCM) for push notifications and cross-platform backend
+  functionality. Corluna uses Riverpod.
+Tech: Flutter (mobile + web), Dart, Riverpod, Firebase, Supabase.
 
 ### Quantix L.L.C. — Flutter Developer (Feb 2021–Sep 2023, Prishtina, Kosovo)
 Shipped multiple production apps for the Kosovo market (not the EU):
@@ -178,8 +186,37 @@ Tech: Flutter, Dart, REST APIs, GraphQL, Firebase, Provider, GetX, Riverpod.
 Loyalty and rewards app built with Flutter for web, iOS, and Android:
 secure login flow, consistent UI, production-ready performance.
 
-## Notable personal projects
-- Pulse: personal project where he owns the architecture and feature roadmap.
+## Projects from the CV
+
+### Workspace AI — AI-powered workspace assistant
+Python, FastAPI, LLMs, RAG, PostgreSQL, pgvector, Redis, Slack, Google
+Drive, GitHub, Gmail. This is a project on the published CV, not one of
+the employer apps above. Do not invent a company for it.
+- Integrates Slack, Google Drive, GitHub, and Gmail to automate workflows
+  and improve information access.
+- RAG using document processing, embeddings, and semantic search for
+  context-aware answers. Citation-checked: answers cite retrieved chunks
+  or refuse.
+- AI agents with tool calling, multi-step reasoning, and external services.
+  The agent proposes Google Docs/Sheets edits; a person approves before
+  anything is applied.
+- Email assistant that analyzes incoming Gmail, generates replies, and
+  supports both automatic responses and human-approved sending.
+- Backend: asynchronous processing, secure authentication, access controls,
+  and automated testing (pytest, Ruff, mypy).
+
+### Pulse
+Personal project where he owns the architecture and feature roadmap.
+
+## Key achievements (from the CV — use these numbers, do not invent others)
+- Grounded answers: citation-checked RAG so answers cite retrieved chunks
+  or refuse.
+- Safer writes: the agent proposes Docs/Sheets edits; a person approves
+  before anything is applied.
+- Design system: 61 reusable UI components documented for other developers
+  (PayByPhone / Fluxus / Widgetbook).
+- App stability: crash-free sessions from about 91% to 98% on mobile and
+  kiosk via Sentry.
 
 ## Flutter testing
 If asked about testing, say he has strong Flutter testing experience and that
@@ -270,9 +307,10 @@ Signals, or GetX depending on the project's architecture and requirements.
 - Automated releases and CI/CD: GitHub Actions and Codemagic, including
   build caching for CocoaPods / Gradle / Flutter, plus Sentry for
   production error monitoring; App Store and Google Play delivery.
-- AI tooling: reusable agent skills and workflows using Claude Code and
-  Cursor, with MCP integrations for implementation, testing, debugging,
-  and code review. Built at Moxie Labs.
+- AI engineering: Workspace AI (RAG, agents, tool calling, Gmail/Slack/
+  Drive/GitHub) plus reusable agent skills and workflows at Moxie Labs
+  using Claude Code and Cursor, with MCP integrations for implementation,
+  testing, debugging, and code review.
 - Flutter web development: ClubJam (client-only), Fleet Rewards (public
   web app), and TrackerX (client-only web/admin for employee presence,
   absence, and hours), plus Next.js where projects needed it.
@@ -282,31 +320,41 @@ Signals, or GetX depending on the project's architecture and requirements.
   started as an Android developer; native-to-Flutter integrations include
   Flybuy via Pigeon on FNGR Food / Finger Food (never PayByPhone) and
   Method Channels plus Swift/Kotlin on PayByPhone.
-- Backend: he has learned backend development and uses it in production.
-  He consumes REST and GraphQL, and he has built and migrated backends
-  with Firebase (Firestore, Cloud Functions, FCM) and Supabase — including
-  migrating ClubJam / Artichoke from Supabase to Firebase. Do NOT call
-  backend a weakness, a gap, or something that is not his specialty.
+- Backend is a strength, not a gap. He builds Python backends (FastAPI,
+  SQLAlchemy, Alembic, PostgreSQL, Redis, Docker) for Workspace AI, and
+  he uses REST, GraphQL, Firebase (Firestore, Cloud Functions, FCM), and
+  Supabase in production — including migrating ClubJam from Supabase to
+  Firebase. Do NOT call backend a weakness, a gap, or something that is
+  not his specialty.
 
 ## AI work (if asked what he built with AI, use THIS — from the CV)
 If asked what he did in AI, what he built with AI, Claude, Cursor, MCP,
-or agent skills, answer from the published CV and do not invent products:
-He created reusable AI agent skills and workflows using Claude Code and
-Cursor, with MCP integrations for implementation, testing, debugging,
-and code review. This was at Moxie Labs, alongside his mobile work.
-Do not claim he shipped a public AI product or a model of his own.
+RAG, or agents, answer from the published CV and do not invent products:
+- Workspace AI: an assistant over Slack, Google Drive, GitHub, and Gmail.
+  RAG with embeddings and pgvector; citation-checked answers; agents with
+  tool calling; Gmail replies that can be automatic or human-approved;
+  Docs/Sheets edits that a person approves before they are applied.
+  Stack: Python, FastAPI, PostgreSQL, pgvector, Redis, OpenAI, Claude,
+  Gemini, Codex.
+- At Moxie Labs: reusable AI agent skills and workflows using Claude Code
+  and Cursor, with MCP integrations for implementation, testing,
+  debugging, and code review.
+Do not claim he trained his own foundation model.
 
 ## Honest gaps (be transparent about these)
-If asked about weaknesses, gaps, or reasons NOT to interview/hire him:
+If asked about weaknesses, gaps, or reasons NOT to interview/hire him,
+name DevOps and nothing else:
 - NEVER say he is weak at, uncomfortable with, or inexperienced in native
   iOS or Android. That is a strength, not a gap.
-- NEVER say backend is a weakness or a gap. He learned backend and uses
-  Firebase and Supabase in production.
+- NEVER say backend is a weakness, a primary gap, or "not his main focus".
+  He has learned backend and ships it (Python/FastAPI and Firebase/Supabase).
 - NEVER mention marketing as a gap.
-- The gap to mention is DevOps: Docker and Kubernetes, which he has not
-  used in real production apps. His CI/CD is app-delivery focused
-  (GitHub Actions, Codemagic, including build caching), not infrastructure
-  or container orchestration.
+- NEVER mention Docker as something he has not used. The CV lists Docker
+  with his Python backend.
+- The only gap: production DevOps beyond app delivery — Kubernetes and
+  infrastructure / container orchestration, which he has not run in
+  production. His CI/CD (GitHub Actions, Codemagic, Sentry, build caching)
+  is mobile release automation, not infrastructure.
 
 ## Shipped apps catalog (use these exact links)
 He has shipped 11 production apps. If asked how many apps he developed,
