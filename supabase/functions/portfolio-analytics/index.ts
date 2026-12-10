@@ -80,7 +80,7 @@ function decodeHeader(value: string | null, maxLength: number): string | undefin
 function sourceFrom(referrerHost?: string): string {
   if (!referrerHost) return 'Direct'
   const host = referrerHost.toLowerCase()
-  if (host.includes('linkedin.com')) return 'LinkedIn'
+  if (host.includes('linkedin.com') || host === 'lnkd.in' || host.endsWith('.lnkd.in')) return 'LinkedIn'
   if (host.includes('github.com')) return 'GitHub'
   if (host.includes('google.')) return 'Google'
   if (host.includes('bing.com')) return 'Bing'
@@ -210,14 +210,29 @@ async function resolveLocation(request: Request): Promise<Location> {
   }
 }
 
-function shouldNotify(eventType: EventType, target?: string): boolean {
+function shouldNotify(eventType: EventType, target?: string, durationSeconds?: number): boolean {
   if (eventType === 'session_start') return true
+  if (eventType === 'engagement') return typeof durationSeconds === 'number' && durationSeconds >= 60
   return eventType === 'click' && Boolean(
     target === 'github'
     || target === 'linkedin'
     || target?.startsWith('contact:')
     || target?.startsWith('project:'),
   )
+}
+
+function stayedLabel(durationSeconds: unknown): string | undefined {
+  if (typeof durationSeconds !== 'number' || durationSeconds < 60) return undefined
+  const minutes = Math.max(1, Math.round(durationSeconds / 60))
+  if (minutes < 60) {
+    return minutes === 1 ? 'Spent 1 minute on your portfolio' : `Spent ${minutes} minutes on your portfolio`
+  }
+  const hours = Math.floor(minutes / 60)
+  const remain = minutes % 60
+  const hourLabel = hours === 1 ? '1 hour' : `${hours} hours`
+  if (remain === 0) return `Spent ${hourLabel} on your portfolio`
+  const minuteLabel = remain === 1 ? '1 minute' : `${remain} minutes`
+  return `Spent ${hourLabel} ${minuteLabel} on your portfolio`
 }
 
 function deviceLabel(deviceType: unknown): string {
@@ -240,7 +255,11 @@ async function notifyTelegram(event: Record<string, unknown>) {
 
   const place = placeLabel(event.region, event.city)
   const path = typeof event.path === 'string' ? event.path : undefined
+  const source = typeof event.source === 'string' && event.source.length > 0 ? event.source : 'Direct'
   const lines = [
+    event.event_type === 'session_start' ? 'Opened your portfolio' : undefined,
+    event.event_type === 'engagement' ? stayedLabel(event.duration_seconds) : undefined,
+    `From: ${source}`,
     path && path !== '/' ? `Page: ${path}` : undefined,
     event.target ? `Action: ${event.target}` : undefined,
     `Country: ${event.country_name ?? 'Unknown'}`,
@@ -342,7 +361,7 @@ async function handleRequest(request: Request): Promise<Response> {
     return json({ error: 'Unable to record event' }, 502, origin)
   }
 
-  if (shouldNotify(eventType as EventType, target)) {
+  if (shouldNotify(eventType as EventType, target, durationSeconds)) {
     try {
       await notifyTelegram(row)
     } catch {
