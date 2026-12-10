@@ -66,6 +66,11 @@ const featuredProjects: FeaturedProject[] = [
       'Integrated Flutter features into the existing native iOS and Android apps using Method Channels, then helped rewrite the app in Flutter.',
       'Delivered Apple Pay and Google Pay, parking-session extensions, and vehicle management.',
       'Built EV charging, fuel prices, car insurance, and MOT and servicing features.',
+      {
+        text: 'Website:',
+        href: 'https://www.paybyphone.com/',
+        label: 'https://www.paybyphone.com/',
+      },
     ],
   },
   {
@@ -182,7 +187,11 @@ const experiences: ExperienceItem[] = [
     period: 'Jun 2024 — Apr 2026',
     products: [{ name: 'PayByPhone', url: 'https://www.paybyphone.com/', note: 'Powered by Corpay' }],
     highlights: [
-      'Worked on the PayByPhone mobile application through Ritech International AG for Corpay.',
+      {
+        text: 'Worked on the PayByPhone mobile application through Ritech International AG for Corpay:',
+        href: 'https://www.paybyphone.com/',
+        label: 'https://www.paybyphone.com/',
+      },
       'Integrated Flutter features into the existing native iOS and Android applications using Method Channels, contributing to Swift and Kotlin code where platform-specific changes were required.',
       'Served as one of two primary developers of the Flutter design system, building reusable components and documenting them with Widgetbook.',
       'Subsequently contributed to rewriting the application entirely in Flutter, using the shared design system to deliver a consistent experience across iOS and Android.',
