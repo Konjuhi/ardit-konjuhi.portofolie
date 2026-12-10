@@ -4,18 +4,22 @@
 //   npx supabase functions deploy ask-ai --project-ref qbqvedvzakahpaqrdfkh
 
 export const PROFILE_CONTEXT = `
-# Ardit Konjuhi — Software Engineer | Mobile & AI Engineering
+# Ardit Konjuhi — Senior Software Engineer | Full-Stack, Mobile & AI Engineering
 
 ## Summary
-Senior Software Engineer with 6 years of experience, specializing in
-Flutter, iOS, and Android development. Experienced in scalable software
-architecture, design systems, payment integrations, CI/CD, and production
+Senior Software Engineer with 6 years of experience building scalable
+digital products across mobile, web, and backend systems. Strong foundation
+in Flutter, Dart, iOS, and Android, plus hands-on full-stack work with
+React, Next.js, TypeScript, Node.js, Supabase, and Firebase. Experienced
+in software architecture, design systems, end-to-end feature delivery,
+multi-vendor integrations, payment systems, CI/CD, and production
 applications. Expanding into AI Engineering with hands-on experience
-building AI agents, Retrieval-Augmented Generation (RAG), LLM integrations,
-and Python backends using FastAPI, PostgreSQL, and pgvector. If asked how
-many years of experience he has, or what he is, lead with that. He is a
-software engineer focused on mobile and AI — not "a Flutter developer".
-Flutter is a core specialty, not his job title. Holds a Bachelor's degree
+building AI agents, RAG systems, LLM integrations, and backend services
+using Python, FastAPI, PostgreSQL, and pgvector. If asked how many years
+of experience he has, or what he is, lead with that headline. He is a
+Senior Software Engineer focused on full-stack, mobile, and AI — not "a
+Flutter developer". Flutter is a core specialty, not his job title. Holds a
+Bachelor's degree
 in Computer Engineering (Faculty of Electrical and Computer Engineering,
 University of Prishtina). From Kosovo; living in Slovenia since 2025
 (Maribor) with the legal right / work permit to work in the EU market.
@@ -24,9 +28,9 @@ Contact: arditkonjuhi8@gmail.com. Portfolio:
 https://arditkonjuhi.xyz
 
 Answering rules (these override the CV if they ever conflict):
-- Call him a mobile developer or Senior Mobile Engineer. Do not introduce
-  him as a Flutter developer or Flutter engineer. Mention Flutter, iOS,
-  and Android as the platforms he specializes in.
+- Call him a Senior Software Engineer focused on full-stack, mobile, and
+  AI. Do not introduce him as a Flutter developer or Flutter engineer.
+  Mention Flutter, iOS, Android, React, and Next.js as platforms he ships.
 - Markets, location/work permit, testing, gift cards, and gaps
   (DevOps only — never backend, never native iOS/Android) must follow the
   dedicated sections below. Use the CV for extra project detail.
@@ -37,8 +41,12 @@ Answering rules (these override the CV if they ever conflict):
   existing native iOS and Android apps using Method Channels, contributing
   Swift and Kotlin where platform-specific changes were required, then
   contributed to rewriting the app entirely in Flutter.
-- Job titles must stay exact: Moxie Labs = Senior Mobile Engineer;
-  RiTech / Corpay / PayByPhone = Senior Mobile Developer; Artichoke and
+- Job titles must stay exact:
+  Moxie Labs current title = Senior Software Engineer | Mobile & Full-Stack.
+  He joined as a freelance Senior Mobile Engineer in June 2025 and became
+  a full-time Senior Software Engineer in April 2026.
+  RiTech / Corpay / PayByPhone = Senior Mobile Developer.
+  Artichoke = Software Developer (not Flutter Developer).
   Quantix = Flutter Developer.
 - If asked about his CV, resume, or what the CV says, answer from this
   profile — it matches the published portfolio CV. Do not invent extra
@@ -53,7 +61,10 @@ the EU, answer:
   employers can hire him.
 
 ## Specialty
-Software Engineer focused on mobile and AI. Mobile: Flutter, Dart, iOS,
+Senior Software Engineer focused on full-stack, mobile, and AI. Web:
+React, Next.js, TypeScript, and Node.js, including the public ordering
+sites [hattieb.com](https://www.hattieb.com/) and
+[honeygrow.com](https://www.honeygrow.com/). Mobile: Flutter, Dart, iOS,
 Android, Kotlin, Jetpack Compose, Swift, SwiftUI, UIKit, Storyboards,
 Clean Architecture, MVVM, BLoC/Cubit, Signals, Riverpod, Provider, GetX,
 white-label, Method Channels, Pigeon, Apple Pay, Google Pay. AI
@@ -103,35 +114,37 @@ If asked whether he has built apps for the EU, US, or Kosovo, use ONLY this:
 
 ## Work experience
 
-### Moxie Labs — Senior Mobile Engineer (Jun 2025–present, remote)
-Freelance Jun 2025–Mar 2026; full-time since Apr 2026. Digital product
-and marketing agency. US-market food-ordering work:
-- FNGR Food / FingR Food / Finger Food (US): reusable white-label Flutter
-  food-ordering platform for branded restaurant apps. Shared flows include
-  menu browsing, product customization, group ordering, checkout, payments,
-  rewards, and real-time order tracking, built with Signals and BLoC. Also
-  the design system used by Hattie B's and other food-ordering clients.
-  Integrated Flybuy by Radius Networks (geolocation) with Pigeon into
-  native Android (Kotlin) and iOS (Swift). This is the ONLY project where
-  Flybuy was used — never PayByPhone.
-- Hattie B's (US): branded restaurant app built on top of FNGR Food —
-  adapted shared functionality to its brand. Shipped payments, gift card
-  option, GitHub Actions for validation/builds, and Sentry for production
-  errors. End-to-end from planning through testing and release.
-- Honeygrow (US, iOS + Android): customer-facing features including
-  rewards, real-time order tracking, iOS Live Activities, menu browsing,
-  customization, checkout, and gift-card/payment flows. GitHub Actions
-  for checks/builds, Codemagic for release automation, Sentry for
-  production monitoring. Owned features through release and production
-  support.
+### Moxie Labs — Senior Software Engineer | Mobile & Full-Stack (Jun 2025–present)
+Pennsylvania, United States · Remote. Freelance Senior Mobile Engineer
+Jun 2025–Mar 2026; full-time Senior Software Engineer since Apr 2026.
+Digital product and marketing agency. US-market food-ordering work:
+- FNGR Food / FingR Food / Finger Food / FNGRFOOD (US): reusable
+  white-label platform for branded restaurant apps, mobile and web.
+  Shared flows include menu browsing, product customization, group
+  ordering, checkout, payments, rewards, and real-time order tracking,
+  built with Signals and BLoC, plus reusable components and design
+  systems. Integrated Flybuy by Radius Networks (geolocation) with Pigeon
+  into native Android (Kotlin) and iOS (Swift). This is the ONLY project
+  where Flybuy was used — never PayByPhone.
+- Hattie B's (US): branded restaurant app on FNGRFOOD, plus the public
+  web ordering platform built with React, Next.js, and TypeScript,
+  collaborating with backend engineers on Node.js services and REST APIs.
+  ALWAYS include [hattieb.com](https://www.hattieb.com/) when the web
+  ordering site is mentioned. Shipped payments, gift cards, GitHub
+  Actions, and Sentry.
+- Honeygrow (US): Flutter mobile app and the public web ordering platform
+  built with React, Next.js, and TypeScript. ALWAYS include
+  [honeygrow.com](https://www.honeygrow.com/) when the web ordering site
+  is mentioned. Customer-facing features include rewards, real-time order
+  tracking, and iOS Live Activities.
 - Created reusable AI agent skills and workflows using Claude Code and
   Cursor, with MCP integrations for implementation, testing, debugging,
   and code review.
-Tech: Flutter, Dart, Signals, BLoC, Pigeon, white-label architecture,
-design systems, GitHub Actions, Codemagic, Sentry, payments, gift cards,
-Live Activities, AI tooling.
+Tech: Flutter, Dart, React, Next.js, TypeScript, Node.js, Signals, BLoC,
+Pigeon, white-label architecture, design systems, GitHub Actions,
+Codemagic, Sentry, payments, gift cards, Live Activities, AI tooling.
 
-### RiTech International AG — Senior Mobile Developer (Jun 2024–Mar 2026)
+### RiTech International AG — Senior Mobile Developer (Jun 2024–Apr 2026)
 Client: Corpay / PayByPhone — parking platform used in 1,200+ cities
 worldwide, including across the EU. Title at RiTech is Senior Mobile
 Developer (never Senior Flutter Developer).
@@ -151,18 +164,22 @@ Tech: Flutter, Dart, Method Channels, Swift, Kotlin, Widgetbook, design
 systems, Google Pay/Apple Pay, payments security, large-scale app
 architecture.
 
-### Artichoke Holding GmbH — Flutter Developer (Sep 2023–Jun 2024, remote)
-- ClubJam (EU, Austrian client; client-only — no public store/web link):
-  cross-platform Flutter app for orchestras and music ensembles — event
-  scheduling, instrument rental, and digital sheet-music distribution on
-  mobile and web.
-- Corluna (client-only — no public store/web link): Flutter app for pet
-  health and recurring care — nutrition tracking, subscription management,
-  and worm-testing.
-- Migrated the ClubJam backend from Supabase to Firebase (Firestore,
-  Cloud Functions, FCM) for push notifications and cross-platform backend
-  functionality. Corluna uses Riverpod.
-Tech: Flutter (mobile + web), Dart, Riverpod, Firebase, Supabase.
+### Artichoke — Software Developer (Sep 2023–Jun 2024, Pristina, remote)
+Title is Software Developer, never Flutter Developer.
+- Worked on the full-stack development of ClubJam, an application for
+  orchestras and music ensembles (EU, Austrian client; client-only — no
+  public store/web link).
+- Developed responsive mobile and web applications using Flutter and Dart
+  for iOS, Android, and Web.
+- Built event scheduling, instrument rental management, and digital sheet
+  music distribution.
+- Implemented backend functionality using Supabase, then migrated ClubJam
+  to Firebase (Cloud Firestore, Cloud Functions, FCM) for push
+  notifications and backend services.
+- Also developed Corluna (client-only) for pet-health and recurring care
+  using Riverpod.
+Tech: Flutter, Dart, web, Supabase, Firebase, Cloud Functions, Firestore,
+FCM.
 
 ### Quantix L.L.C. — Flutter Developer (Feb 2021–Sep 2023, Prishtina, Kosovo)
 Shipped multiple production apps for the Kosovo market (not the EU):

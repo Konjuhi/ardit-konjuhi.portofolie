@@ -20,7 +20,7 @@ type FeaturedProject = {
   /** Opens in a new tab; browsers preview PDF inline. */
   whiteLabelDocPath?: string
   whiteLabelDocLabel?: string
-  impact: string[]
+  impact: Array<string | { text: string; href: string; label: string }>
 }
 
 type ExperienceItem = {
@@ -39,7 +39,7 @@ type ExperienceItem = {
     appStoreUrl?: string
     playStoreUrl?: string
   }[]
-  highlights: string[]
+  highlights: Array<string | { text: string; href: string; label: string }>
 }
 
 type SkillGroup = {
@@ -68,7 +68,7 @@ const featuredProjects: FeaturedProject[] = [
     ],
   },
   {
-    name: 'Honeygrow Mobile App',
+    name: 'Honeygrow',
     url: 'https://www.honeygrow.com/',
     context: 'Moxie Labs · Remote',
     logoUrl: '/logos/honeygrow-logo.svg',
@@ -79,12 +79,17 @@ const featuredProjects: FeaturedProject[] = [
       "Contributing to the ongoing development and maintenance of honeygrow's Flutter mobile ordering and in-store self-service kiosk apps.",
       'Implemented real-time order tracking with Live Activities and Dynamic Island on iOS and lock-screen notifications on Android.',
       'Enhanced kiosk ordering, basket, checkout, and payment flows.',
+      {
+        text: 'Built the honeygrow web ordering platform with React, Next.js, and TypeScript.',
+        href: 'https://www.honeygrow.com/',
+        label: 'honeygrow.com',
+      },
       'Working on native platform and API integrations, order-state sync, performance, Sentry observability, and production releases.',
     ],
   },
   {
-    name: "Hattie B's Mobile Work",
-    url: 'http://hattieb.com/',
+    name: "Hattie B's",
+    url: 'https://www.hattieb.com/',
     context: 'Moxie Labs · Remote',
     logoUrl: '/logos/hattieb-logo.svg',
     logoAlt: "Hattie B's logo",
@@ -96,6 +101,11 @@ const featuredProjects: FeaturedProject[] = [
       "Developing and maintaining Hattie B's digital ordering experience, built on the FNGRFOOD platform.",
       "Implemented a white-label architecture in FNGRFOOD so Hattie B's and future restaurant brands launch from one shared Flutter codebase.",
       'Mobile and self-service kiosk apps with ordering, loyalty, group ordering, basket, payment, checkout, and in-app notifications.',
+      {
+        text: "Built the Hattie B's Hot Chicken web ordering platform with React, Next.js, and TypeScript.",
+        href: 'https://www.hattieb.com/',
+        label: 'hattieb.com',
+      },
       "Engineered a Pigeon-based integration with Flybuy's native iOS and Android SDKs for location-aware arrival and pickup.",
       'Also own API and payment-terminal integrations, architecture, performance, Sentry diagnostics, CI/CD, and store releases.',
     ],
@@ -120,33 +130,44 @@ const experiences: ExperienceItem[] = [
   {
     company: 'Moxie Labs',
     companyUrl: 'https://www.moxielabs.co/#team',
-    engagement: 'Remote · Digital product & marketing agency',
-    role: 'Senior Mobile Engineer',
+    engagement: 'Pennsylvania, United States · Remote',
+    role: 'Senior Software Engineer | Mobile & Full-Stack',
     period: 'Jun 2025 — Present',
     products: [
       {
         name: 'Honeygrow',
         url: 'https://www.honeygrow.com/',
-        note: 'Contributed to an already-built app',
+        note: 'Mobile app and Next.js web ordering',
+        ctaLabel: 'honeygrow.com',
         appStoreUrl: 'https://apps.apple.com/us/app/honeygrow/id1391932075',
         playStoreUrl: 'https://play.google.com/store/apps/details?id=com.honeygrow.hgmg.android.app&hl=en',
       },
       {
         name: "Hattie B's",
-        url: 'http://hattieb.com/',
-        note: 'Worked end-to-end from start to finish',
+        url: 'https://www.hattieb.com/',
+        note: 'Mobile app and Next.js web ordering',
+        ctaLabel: 'hattieb.com',
         appStoreUrl: 'https://apps.apple.com/us/app/hattie-bs-hot-chicken/id1550059818',
         playStoreUrl: 'https://play.google.com/store/apps/details?id=com.thanx.hattieb&hl=en',
       },
     ],
     highlights: [
-      'Joined Moxie Labs as a freelance Senior Mobile Engineer in June 2025 and transitioned to full-time employment in April 2026.',
-      "Engineer and maintain production Flutter applications for the FNGR Food white-label platform and major restaurant brands, including Hattie B's Hot Chicken and honeygrow.",
-      'Build end-to-end customer ordering experiences with Signals and BLoC: real-time group ordering, menu customization, basket management, and secure payment integrations.',
-      'Contributed Honeygrow customer-facing features including rewards, real-time order tracking, and iOS Live Activities.',
-      'Integrated the Flybuy native SDK with Flutter using Pigeon, bridging Flutter with native iOS and Android implementations in Swift and Kotlin.',
+      'Joined Moxie Labs as a freelance Senior Mobile Engineer in June 2025 and transitioned to a full-time Senior Software Engineer role in April 2026.',
+      "Develop and maintain production mobile and web applications for the FNGRFOOD white-label platform and major restaurant brands, including Hattie B's Hot Chicken and honeygrow, building reusable components and design systems.",
+      'Build cross-platform mobile applications using Flutter and Dart, integrating native iOS and Android SDKs using Pigeon, Swift, and Kotlin.',
+      {
+        text: "Contribute to the Hattie B's Hot Chicken web ordering platform using React, Next.js, and TypeScript, collaborating with backend engineers on Node.js services and REST API integrations.",
+        href: 'https://www.hattieb.com/',
+        label: 'hattieb.com',
+      },
+      {
+        text: 'Contribute to the honeygrow web ordering platform using React, Next.js, and TypeScript.',
+        href: 'https://www.honeygrow.com/',
+        label: 'honeygrow.com',
+      },
+      'Deliver end-to-end customer ordering experiences, including real-time group ordering, menu customization, basket management, multi-vendor integrations, and secure payments.',
       'Create reusable AI agent skills and automated development workflows using Claude Code and other AI tools, integrating MCP servers to support implementation, testing, debugging, and code review.',
-      'Set up Sentry for production observability plus GitHub Actions CI/CD to test, build, and release to the App Store and Google Play.',
+      'Implement CI/CD pipelines, automated testing, production deployments, and application observability using GitHub Actions and Sentry.',
     ],
   },
   {
@@ -154,37 +175,41 @@ const experiences: ExperienceItem[] = [
     companyUrl: 'https://www.corpay.com/',
     viaLabel: 'via RiTech International AG',
     viaUrl: 'https://www.ritech.co/',
-    engagement: 'via RiTech International AG',
+    engagement: 'Pristina, Kosovo · Hybrid',
     role: 'Senior Mobile Developer',
-    period: 'Jun 2024 — Mar 2026',
+    period: 'Jun 2024 — Apr 2026',
     products: [{ name: 'PayByPhone', url: 'https://www.paybyphone.com/', note: 'Powered by Corpay' }],
     highlights: [
-      'Worked on the PayByPhone mobile application through RiTech International AG for Corpay, serving customers in 1,200+ cities globally.',
+      'Worked on the PayByPhone mobile application through Ritech International AG for Corpay.',
       'Integrated Flutter features into the existing native iOS and Android applications using Method Channels, contributing to Swift and Kotlin code where platform-specific changes were required.',
-      'Served as one of two primary developers of the Flutter design system, building 61 reusable components and documenting them in Widgetbook.',
+      'Served as one of two primary developers of the Flutter design system, building reusable components and documenting them with Widgetbook.',
       'Subsequently contributed to rewriting the application entirely in Flutter, using the shared design system to deliver a consistent experience across iOS and Android.',
-      'Contributed to parking, EV charging, fuel prices, car insurance, and MOT and servicing features, including Apple Pay and Google Pay.',
-      'Collaborated with product, design, and engineering teams to deliver mobile features.',
+      'Collaborated with product, design, and engineering teams to develop and deliver mobile features.',
+      'Contributed to parking, EV charging, fuel prices, car insurance, and MOT and servicing features.',
     ],
   },
   {
-    company: 'Artichoke Holding GmbH',
+    company: 'Artichoke',
     companyUrl: 'https://artichoke.eu/',
-    engagement: 'Remote',
-    role: 'Flutter Developer',
+    engagement: 'Pristina, Kosovo · Remote',
+    role: 'Software Developer',
     period: 'Sep 2023 — Jun 2024',
     products: [{ name: 'Clubjam' }, { name: 'Corluna' }],
     highlights: [
-      'Developed Corluna for pet-health and recurring-care management (nutrition tracking, subscriptions, worm testing) using Riverpod.',
-      'Built ClubJam for orchestras and music ensembles — event scheduling, instrument rentals, and digital sheet-music distribution on mobile and web.',
-      'Initially implemented backend functionality using Supabase, then migrated the application to Firebase.',
-      'Used Cloud Firestore, Cloud Functions, and Firebase Cloud Messaging (FCM) for push notifications and backend functionality across platforms.',
+      'Worked on the full-stack development of ClubJam, an application for orchestras and music ensembles.',
+      'Developed responsive mobile and web applications using Flutter and Dart for iOS, Android, and Web.',
+      'Built features for event scheduling, instrument rental management, and digital sheet music distribution.',
+      'Implemented backend functionality using Supabase and later migrated the application to Firebase.',
+      'Developed backend services and business logic using Firebase Cloud Functions and Cloud Firestore.',
+      'Implemented cross-platform push notifications using Firebase Cloud Messaging (FCM).',
+      'Worked across mobile, web, and backend development, from feature implementation to database and backend integrations.',
+      'Also developed Corluna for pet-health and recurring-care management using Riverpod.',
     ],
   },
   {
     company: 'Quantix L.L.C.',
     companyUrl: 'https://thequantix.com/about',
-    engagement: 'Prishtine, Kosovo',
+    engagement: 'Pristina, Kosovo · On-site',
     role: 'Flutter Developer',
     period: 'Feb 2021 — Sep 2023',
     products: [
@@ -205,10 +230,11 @@ const experiences: ExperienceItem[] = [
       { name: 'QHealth' },
     ],
     highlights: [
-      'Delivered BKS and an insurance-claims app (accident reporting, claims submission and processing, Provider) — both published on the App Store and Play Store.',
-      'Developed task-assignment and progress-tracking features for Ambra (GetX) and Firebase-powered TrackerX for team management, time tracking, and communication across mobile and web.',
-      'Built QHealth room- and session-management apps (Riverpod) covering scheduling, check-in/out, diagnostics, syndrome selection, and audio recording.',
-      'Integrated RESTful APIs and GraphQL services to connect Flutter applications with backend systems.',
+      'Worked on multiple Flutter apps including BKS App, INSUREX SIP, Ambra App, TrackerX, and QHealth.',
+      'Focused on features like accident reporting, insurance claims, task management, time tracking, and clinic session management.',
+      'Integrated RESTful APIs and GraphQL services to connect Flutter applications with backend systems and handle application data.',
+      'Built TrackerX for both web and mobile using Firebase to support real-time data and cross-platform collaboration.',
+      'Delivered the apps across Android, iOS, and web using a consistent cross-platform development approach.',
     ],
   },
 ]
@@ -216,11 +242,11 @@ const experiences: ExperienceItem[] = [
 const skillGroups: SkillGroup[] = [
   {
     title: 'Languages & frameworks',
-    skills: ['Flutter', 'Dart', 'Swift', 'SwiftUI', 'UIKit', 'Kotlin', 'Jetpack Compose', 'Java', 'Android', 'iOS', 'Web'],
+    skills: ['Flutter', 'Dart', 'React', 'Next.js', 'TypeScript', 'Node.js', 'Swift', 'SwiftUI', 'Kotlin', 'Jetpack Compose', 'Android', 'iOS', 'Web'],
   },
   {
     title: 'Backend & data',
-    skills: ['REST APIs', 'GraphQL', 'Firebase', 'Supabase', 'Push notifications'],
+    skills: ['REST APIs', 'GraphQL', 'Node.js', 'Firebase', 'Supabase', 'Python', 'FastAPI', 'PostgreSQL'],
   },
   {
     title: 'Architecture & delivery',
@@ -243,6 +269,22 @@ const navLinks = [
 ]
 
 const navSectionIds = navLinks.map((link) => link.id)
+
+function BulletContent({ item }: { item: string | { text: string; href: string; label: string } }) {
+  if (typeof item === 'string') return item
+  return (
+    <>
+      {item.text}{' '}
+      <a href={item.href} target="_blank" rel="noreferrer noopener">
+        {item.label}
+      </a>
+    </>
+  )
+}
+
+function bulletKey(item: string | { text: string; href: string; label: string }) {
+  return typeof item === 'string' ? item : `${item.href}:${item.label}`
+}
 
 function IconArrowRight() {
   return (
@@ -611,12 +653,15 @@ function App() {
         <section className="hero reveal">
           <div className="hero-content">
             <p className="eyebrow">Senior Software Engineer</p>
-            <h1>Building scalable mobile applications and intelligent AI-powered solutions.</h1>
+            <h1>Full-Stack, Mobile & AI Engineering</h1>
             <p className="intro">
-              Senior Software Engineer with 6 years of software development experience, including over 5 years
-              specializing in Flutter, iOS, and Android. Experienced in scalable architecture, clean code, and
-              production-ready applications. Expanding into AI Engineering through hands-on development of AI
-              agents, RAG systems, and LLM-powered applications using Python and FastAPI.
+              Senior Software Engineer with 6 years of experience building scalable digital products across mobile,
+              web, and backend systems. Strong foundation in Flutter, Dart, iOS, and Android development, complemented
+              by hands-on full-stack development with React, Next.js, TypeScript, Node.js, Supabase, and Firebase.
+              Experienced in software architecture, design systems, end-to-end feature delivery, multi-vendor
+              integrations, payment systems, CI/CD, and production application development. Expanding into AI
+              Engineering with hands-on experience building AI agents, Retrieval-Augmented Generation (RAG) systems,
+              LLM integrations, and backend services using Python, FastAPI, PostgreSQL, and pgvector.
             </p>
             <div className="cta-row">
               <a
@@ -675,7 +720,9 @@ function App() {
                 <h3>{project.name}</h3>
                 <ul>
                   {project.impact.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={bulletKey(item)}>
+                      <BulletContent item={item} />
+                    </li>
                   ))}
                 </ul>
                 <div className="card-links">
@@ -735,7 +782,9 @@ function App() {
                 </div>
                 <ul>
                   {project.impact.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={bulletKey(item)}>
+                      <BulletContent item={item} />
+                    </li>
                   ))}
                 </ul>
                 <div className="store-links">
@@ -785,7 +834,7 @@ function App() {
         <section id="experience" className="section reveal">
           <div className="section-head">
             <p className="eyebrow">Experience</p>
-            <h2>Professional experience in mobile delivery</h2>
+            <h2>Professional experience</h2>
           </div>
           <div className="timeline">
             {experiences.map((item) => (
@@ -860,7 +909,9 @@ function App() {
                 </div>
                 <ul>
                   {item.highlights.map((point) => (
-                    <li key={point}>{point}</li>
+                    <li key={bulletKey(point)}>
+                      <BulletContent item={point} />
+                    </li>
                   ))}
                 </ul>
               </article>
@@ -875,12 +926,11 @@ function App() {
           </div>
           <div className="cv-card">
             <div className="cv-copy">
-              <h3>Ardit Konjuhi — Senior Mobile Engineer</h3>
+              <h3>Ardit Konjuhi — Senior Software Engineer</h3>
               <p>
-                Senior Mobile Engineer with 6 years of software development experience, including more than 5 years
-                specializing in mobile development with Flutter, iOS, and Android, using Dart, SwiftUI, and Kotlin.
-                Experienced in mobile architecture, reusable white-label platforms, design systems, payment
-                integrations, CI/CD, production monitoring, and App Store / Play Store delivery.
+                Senior Software Engineer focused on full-stack, mobile, and AI engineering. Six years building
+                production products across Flutter, iOS, Android, React, Next.js, and Python backends, including
+                design systems, payments, CI/CD, and RAG systems.
               </p>
               <div className="cv-actions">
                 <a className="btn btn-primary" href={cvUrl} download data-analytics="cv:download">
@@ -896,7 +946,7 @@ function App() {
               <div className="cv-preview-head">
                 <div>
                   <p className="cv-preview-name">Ardit Konjuhi</p>
-                  <p className="cv-preview-role">Senior Mobile Engineer</p>
+                  <p className="cv-preview-role">Senior Software Engineer | Full-Stack, Mobile & AI</p>
                 </div>
                 <div className="cv-preview-contact">
                   <p>arditkonjuhi8@gmail.com</p>
@@ -907,8 +957,8 @@ function App() {
               <div className="cv-preview-divider" />
               <p className="cv-preview-label">Summary</p>
               <p className="cv-preview-text">
-                Senior Mobile Engineer with 6 years of software development experience, including more than 5 years
-                specializing in mobile development with Flutter, iOS, and Android, using Dart, SwiftUI, and Kotlin.
+                Senior Software Engineer with 6 years of experience across mobile, web, and backend systems, including
+                Flutter, React, Next.js, and AI engineering with Python and FastAPI.
               </p>
             </div>
           </div>
@@ -957,7 +1007,7 @@ function App() {
             <p className="eyebrow">Contact</p>
             <h2>Let's build something reliable together.</h2>
             <p className="contact-sub">
-              Open to mobile roles and freelance mobile projects. The fastest way to reach me is by email.
+              Open to software engineering roles across mobile, web, and AI, and to freelance projects. The fastest way to reach me is by email.
             </p>
             <div className="cta-row">
               <a className="btn btn-primary" href="mailto:arditkonjuhi8@gmail.com" data-analytics="contact:email">
@@ -981,7 +1031,7 @@ function App() {
 
       <footer className="site-footer">
         <div className="footer-inner">
-          <p>© 2026 Ardit Konjuhi — Senior Mobile Engineer</p>
+          <p>© 2026 Ardit Konjuhi — Senior Software Engineer</p>
           <div className="footer-links">
             <a href="https://github.com/Konjuhi" target="_blank" rel="noreferrer noopener" data-analytics="github">
               GitHub
