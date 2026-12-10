@@ -155,7 +155,6 @@ const experiences: ExperienceItem[] = [
       },
     ],
     highlights: [
-      'Joined Moxie Labs as a freelance Senior Mobile Engineer in June 2025 and transitioned to a full-time Senior Software Engineer role in April 2026.',
       "Develop and maintain production mobile and web applications for the FNGRFOOD white-label platform and major restaurant brands, including Hattie B's Hot Chicken and honeygrow, building reusable components and design systems.",
       'Build cross-platform mobile applications using Flutter and Dart, integrating native iOS and Android SDKs using Pigeon, Swift, and Kotlin.',
       {
