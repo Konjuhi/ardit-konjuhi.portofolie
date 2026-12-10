@@ -16,6 +16,7 @@ type FeaturedProject = {
   primaryCtaLabel?: string
   appStoreUrl?: string
   playStoreUrl?: string
+  webOrderingUrl?: string
   widgetbookUrl?: string
   /** Opens in a new tab; browsers preview PDF inline. */
   whiteLabelDocPath?: string
@@ -75,14 +76,15 @@ const featuredProjects: FeaturedProject[] = [
     logoAlt: 'Honeygrow logo',
     appStoreUrl: 'https://apps.apple.com/us/app/honeygrow/id1391932075',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.honeygrow.hgmg.android.app&hl=en',
+    webOrderingUrl: 'https://www.honeygrow.com/',
     impact: [
       "Contributing to the ongoing development and maintenance of honeygrow's Flutter mobile ordering and in-store self-service kiosk apps.",
       'Implemented real-time order tracking with Live Activities and Dynamic Island on iOS and lock-screen notifications on Android.',
       'Enhanced kiosk ordering, basket, checkout, and payment flows.',
       {
-        text: 'Built the honeygrow web ordering platform with React, Next.js, and TypeScript.',
+        text: 'Web ordering with React, Next.js, and TypeScript:',
         href: 'https://www.honeygrow.com/',
-        label: 'honeygrow.com',
+        label: 'https://www.honeygrow.com/',
       },
       'Working on native platform and API integrations, order-state sync, performance, Sentry observability, and production releases.',
     ],
@@ -95,6 +97,7 @@ const featuredProjects: FeaturedProject[] = [
     logoAlt: "Hattie B's logo",
     appStoreUrl: 'https://apps.apple.com/us/app/hattie-bs-hot-chicken/id1550059818',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.thanx.hattieb&hl=en',
+    webOrderingUrl: 'https://www.hattieb.com/',
     whiteLabelDocPath: '/whitelabel/fingerfood-whitelabel.pdf',
     whiteLabelDocLabel: 'FNGR white-label architecture',
     impact: [
@@ -102,9 +105,9 @@ const featuredProjects: FeaturedProject[] = [
       "Implemented a white-label architecture in FNGRFOOD so Hattie B's and future restaurant brands launch from one shared Flutter codebase.",
       'Mobile and self-service kiosk apps with ordering, loyalty, group ordering, basket, payment, checkout, and in-app notifications.',
       {
-        text: "Built the Hattie B's Hot Chicken web ordering platform with React, Next.js, and TypeScript.",
+        text: "Web ordering with React, Next.js, and TypeScript:",
         href: 'https://www.hattieb.com/',
-        label: 'hattieb.com',
+        label: 'https://www.hattieb.com/',
       },
       "Engineered a Pigeon-based integration with Flybuy's native iOS and Android SDKs for location-aware arrival and pickup.",
       'Also own API and payment-terminal integrations, architecture, performance, Sentry diagnostics, CI/CD, and store releases.',
@@ -156,14 +159,14 @@ const experiences: ExperienceItem[] = [
       "Develop and maintain production mobile and web applications for the FNGRFOOD white-label platform and major restaurant brands, including Hattie B's Hot Chicken and honeygrow, building reusable components and design systems.",
       'Build cross-platform mobile applications using Flutter and Dart, integrating native iOS and Android SDKs using Pigeon, Swift, and Kotlin.',
       {
-        text: "Contribute to the Hattie B's Hot Chicken web ordering platform using React, Next.js, and TypeScript, collaborating with backend engineers on Node.js services and REST API integrations.",
+        text: "Web ordering for Hattie B's Hot Chicken with React, Next.js, and TypeScript, collaborating with backend engineers on Node.js services and REST API integrations:",
         href: 'https://www.hattieb.com/',
-        label: 'hattieb.com',
+        label: 'https://www.hattieb.com/',
       },
       {
-        text: 'Contribute to the honeygrow web ordering platform using React, Next.js, and TypeScript.',
+        text: 'Web ordering for honeygrow with React, Next.js, and TypeScript:',
         href: 'https://www.honeygrow.com/',
-        label: 'honeygrow.com',
+        label: 'https://www.honeygrow.com/',
       },
       'Deliver end-to-end customer ordering experiences, including real-time group ordering, menu customization, basket management, multi-vendor integrations, and secure payments.',
       'Create reusable AI agent skills and automated development workflows using Claude Code and other AI tools, integrating MCP servers to support implementation, testing, debugging, and code review.',
@@ -740,6 +743,12 @@ function App() {
                     {project.playStoreUrl ? (
                       <a href={project.playStoreUrl} target="_blank" rel="noreferrer noopener" data-analytics={`project:${project.name}:play-store`}>
                         Google Play
+                        <IconExternal />
+                      </a>
+                    ) : null}
+                    {project.webOrderingUrl ? (
+                      <a href={project.webOrderingUrl} target="_blank" rel="noreferrer noopener" data-analytics={`project:${project.name}:web-ordering`}>
+                        Web ordering
                         <IconExternal />
                       </a>
                     ) : null}
