@@ -217,7 +217,9 @@ function shouldNotify(eventType: EventType, target?: string, durationSeconds?: n
     target === 'github'
     || target === 'linkedin'
     || target?.startsWith('contact:')
-    || target?.startsWith('project:'),
+    || target?.startsWith('project:')
+    || target?.startsWith('cv:')
+    || target?.startsWith('education:'),
   )
 }
 

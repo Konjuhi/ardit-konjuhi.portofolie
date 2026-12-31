@@ -994,7 +994,7 @@ function App() {
             <div>
               <h3>Faculty of Electrical and Computer Engineering (FIEK)</h3>
               <p>University of Prishtina</p>
-              <a href="https://fiek.uni-pr.edu/" target="_blank" rel="noreferrer noopener">
+              <a href="https://fiek.uni-pr.edu/" target="_blank" rel="noreferrer noopener" data-analytics="education:fiek">
                 Visit FIEK website
                 <IconExternal />
               </a>
