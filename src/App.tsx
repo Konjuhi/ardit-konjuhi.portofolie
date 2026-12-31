@@ -1028,21 +1028,46 @@ function App() {
               Open to software engineering roles across mobile, web, and AI, and to freelance projects. The fastest way to reach me is by email.
             </p>
             <div className="cta-row">
+              {/* mailto alone fails when visitor has no default mail app,
+                  so offer Gmail / Outlook web compose too: those always open. */}
               <a
                 className="btn btn-primary"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@arditkonjuhi.xyz"
+                target="_blank"
+                rel="noreferrer noopener"
+                data-analytics="contact:email-gmail"
+              >
+                <IconMail />
+                Email me: hello@arditkonjuhi.xyz
+              </a>
+              <a
+                className="btn btn-secondary"
+                href="https://outlook.live.com/mail/0/deeplink/compose?to=hello@arditkonjuhi.xyz"
+                target="_blank"
+                rel="noreferrer noopener"
+                data-analytics="contact:email-outlook"
+              >
+                Outlook
+              </a>
+              <a
+                className="btn btn-secondary"
                 href="mailto:hello@arditkonjuhi.xyz"
-                data-analytics="contact:email"
+                data-analytics="contact:email-app"
+              >
+                Mail app
+              </a>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                data-analytics="contact:email-copy"
                 onClick={() => {
-                  // mailto only works if visitor has a default mail app.
-                  // Copying too means click always does something visible.
                   navigator.clipboard?.writeText('hello@arditkonjuhi.xyz').catch(() => {})
                   setEmailCopied(true)
                   window.setTimeout(() => setEmailCopied(false), 2500)
                 }}
               >
-                <IconMail />
-                {emailCopied ? 'Copied: hello@arditkonjuhi.xyz' : 'Email me: hello@arditkonjuhi.xyz'}
-              </a>
+                {emailCopied ? 'Copied ✓' : 'Copy address'}
+              </button>
             </div>
             <div className="contact-meta">
               <span>
