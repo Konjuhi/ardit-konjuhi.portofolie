@@ -1049,13 +1049,6 @@ function App() {
               >
                 Outlook
               </a>
-              <a
-                className="btn btn-secondary"
-                href="mailto:hello@arditkonjuhi.xyz"
-                data-analytics="contact:email-app"
-              >
-                Mail app
-              </a>
               <button
                 type="button"
                 className="btn btn-secondary"
