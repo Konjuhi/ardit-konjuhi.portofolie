@@ -434,6 +434,7 @@ function App() {
   const [chatOpen, setChatOpen] = useState(false)
   const [showAiTip, setShowAiTip] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [emailCopied, setEmailCopied] = useState(false)
   const [theme, setTheme] = useState<ThemeMode>(() => {
     const savedTheme = localStorage.getItem('theme-mode')
     return savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'dark'
@@ -1027,9 +1028,20 @@ function App() {
               Open to software engineering roles across mobile, web, and AI, and to freelance projects. The fastest way to reach me is by email.
             </p>
             <div className="cta-row">
-              <a className="btn btn-primary" href="mailto:hello@arditkonjuhi.xyz" data-analytics="contact:email">
+              <a
+                className="btn btn-primary"
+                href="mailto:hello@arditkonjuhi.xyz"
+                data-analytics="contact:email"
+                onClick={() => {
+                  // mailto only works if visitor has a default mail app.
+                  // Copying too means click always does something visible.
+                  navigator.clipboard?.writeText('hello@arditkonjuhi.xyz').catch(() => {})
+                  setEmailCopied(true)
+                  window.setTimeout(() => setEmailCopied(false), 2500)
+                }}
+              >
                 <IconMail />
-                Email me
+                {emailCopied ? 'Copied: hello@arditkonjuhi.xyz' : 'Email me: hello@arditkonjuhi.xyz'}
               </a>
             </div>
             <div className="contact-meta">
