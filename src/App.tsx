@@ -966,9 +966,9 @@ function App() {
                   <p className="cv-preview-role">Senior Software Engineer | Full-Stack, Mobile & AI</p>
                 </div>
                 <div className="cv-preview-contact">
-                  <p>arditkonjuhi8@gmail.com</p>
+                  <p>hello@arditkonjuhi.xyz</p>
                   <p>+386 70 882 474</p>
-                  <p>Maribor, Slovenia</p>
+                  <p>Slovenia</p>
                 </div>
               </div>
               <div className="cv-preview-divider" />
@@ -1027,7 +1027,7 @@ function App() {
               Open to software engineering roles across mobile, web, and AI, and to freelance projects. The fastest way to reach me is by email.
             </p>
             <div className="cta-row">
-              <a className="btn btn-primary" href="mailto:arditkonjuhi8@gmail.com" data-analytics="contact:email">
+              <a className="btn btn-primary" href="mailto:hello@arditkonjuhi.xyz" data-analytics="contact:email">
                 <IconMail />
                 Email me
               </a>
@@ -1035,7 +1035,7 @@ function App() {
             <div className="contact-meta">
               <span>
                 <IconMapPin />
-                Maribor, Slovenia
+                Slovenia
               </span>
               <a href="tel:+38670882474" data-analytics="contact:phone">
                 <IconPhone />
@@ -1048,7 +1048,7 @@ function App() {
 
       <footer className="site-footer">
         <div className="footer-inner">
-          <p>© 2026 Ardit Konjuhi — Senior Software Engineer</p>
+          <p>© 2027 Ardit Konjuhi — Senior Software Engineer</p>
           <div className="footer-links">
             <a href="https://github.com/Konjuhi" target="_blank" rel="noreferrer noopener" data-analytics="github">
               GitHub
@@ -1056,7 +1056,7 @@ function App() {
             <a href="https://www.linkedin.com/in/ardit-konjuhi-185a6719b/" target="_blank" rel="noreferrer noopener" data-analytics="linkedin">
               LinkedIn
             </a>
-            <a href="mailto:arditkonjuhi8@gmail.com" data-analytics="contact:email">Email</a>
+            <a href="mailto:hello@arditkonjuhi.xyz" data-analytics="contact:email">Email</a>
           </div>
           <p className="privacy-note">Anonymous visit analytics only; no names, precise location, or raw IP addresses are stored.</p>
         </div>
